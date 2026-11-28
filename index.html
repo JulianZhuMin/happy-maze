@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy Maze 快樂迷宮</title>
-<meta name="description" content="快樂迷宮 Happy Maze：俾兩至四歲小朋友玩嘅廣東話顏色迷宮遊戲。A Cantonese color-maze game for toddlers.">
+<title>Happy Maze 搵媽媽</title>
+<meta name="description" content="搵媽媽 Happy Maze：俾兩至四歲小朋友玩嘅廣東話顏色迷宮遊戲，即係去搵媽媽。A Cantonese color-maze game for toddlers. English subtitle: Look for Mommy.">
 <meta name="theme-color" content="#FFF6E5">
-<meta name="app-version" content="1">
+<meta name="app-version" content="1.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="快樂迷宮">
+<meta name="apple-mobile-web-app-title" content="搵媽媽">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -36,6 +36,7 @@
   .parent h1, .parent h2 { margin: 0; font-size: clamp(26px, 9vh, 52px); letter-spacing: .06em; }
   .app-name .zh, .app-name .en { display: block; }
   .app-name .en { font-size: .42em; letter-spacing: .04em; font-weight: 700; color: #6a5a50; margin-top: .1em; }
+  .app-name .sub-en { display: block; font-size: .32em; letter-spacing: .03em; font-weight: 700; color: #6a5a50; margin-top: .12em; }
   .parent .sub { margin: 0; font-size: clamp(15px, 4.4vh, 24px); }
   .mini { display: flex; gap: min(1.6vw, 12px); align-items: flex-end; justify-content: center;
     width: 100%; height: clamp(44px, 15vh, 96px); padding: 0 12px; }
@@ -152,6 +153,19 @@
   @keyframes tilt { 0%,30% { transform: rotate(0); } 60%,100% { transform: rotate(-90deg); } }
   body.show-rotate #rotate { display: flex; }
 
+  @media (orientation: landscape) and (max-height: 500px) {
+    .parent { gap: min(1.2vh, 8px); }
+    .parent h1, .parent h2 { font-size: clamp(22px, 7.2vh, 42px); }
+    .parent .sub { font-size: clamp(13px, 3.6vh, 18px); }
+    .mini { height: clamp(34px, 11vh, 64px); }
+    .note { font-size: clamp(11px, 2.8vh, 14px); line-height: 1.35; }
+    .big-btn { min-height: 64px; font-size: clamp(26px, 8vh, 44px); padding: 10px 28px; }
+  }
+  @media (orientation: portrait) and (max-height: 740px) {
+    .parent { gap: min(1.6vh, 12px); }
+    .parent h1, .parent h2 { font-size: clamp(24px, 6.2vh, 44px); }
+    .note { font-size: clamp(11px, 2.6vh, 15px); }
+  }
   @media (orientation: portrait) {
     .mini { flex-wrap: wrap; width: min(88vw, 400px); height: auto; gap: 6px 4vw; padding: 0; }
     .mini svg { height: clamp(44px, 8vh, 70px); width: auto; flex: 0 0 auto; }
@@ -188,12 +202,12 @@
   <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <section id="start" class="screen parent" aria-labelledby="title">
-    <h1 id="title" class="app-name"><span class="zh">快樂迷宮</span><span class="en" lang="en">Happy Maze</span></h1>
-    <p class="sub">同顏色精靈一齊行迷宮<span class="en-line" lang="en">Walk the maze with the Color Genies</span></p>
+    <h1 id="title" class="app-name"><span class="zh">搵媽媽</span><span class="en" lang="en">Happy Maze</span><span class="sub-en" lang="en">Look for Mommy</span></h1>
+    <p class="sub">即係去搵媽媽，同顏色精靈一齊行迷宮</p>
     <div class="mini" id="startMini" aria-hidden="true"></div>
     <button id="startBtn" class="big-btn" type="button" aria-label="開始玩 Start">開始<span class="en-line" lang="en" aria-hidden="true">Start</span></button>
     <p class="note" id="voiceNote"></p>
-    <p class="note">顏色精靈會帶你行迷宮。跟住精靈一樣顏色嘅路，撳隔離一格就可以向前行！八種顏色：紅、黃、藍、綠、灰、黑、白、啡。<span class="en-line" lang="en">The Color Genies will guide you through a maze. Follow the path that matches the Genie's color, and tap the next square to move forward! Eight colors: red, yellow, blue, green, gray, black, white and brown.</span></p>
+    <p class="note">「搵媽媽」即係去搵媽媽。顏色精靈會帶你行迷宮。跟住精靈一樣顏色嘅路，撳隔離一格就可以向前行！八種顏色：紅、黃、藍、綠、灰、黑、白、啡。<span class="en-line" lang="en">Look for Mommy. The Color Genies will guide you through a maze. Follow the path that matches the Genie's color, and tap the next square to move forward! Eight colors: red, yellow, blue, green, gray, black, white and brown.</span></p>
   </section>
 
   <main id="game" class="screen" hidden aria-labelledby="gameTitle">
@@ -248,8 +262,8 @@
 
 (function () {
   'use strict';
-  var APP_NAME = { zh: '快樂迷宮', en: 'Happy Maze' };
-  var APP_VERSION = '1';
+  var APP_NAME = { zh: '搵媽媽', en: 'Happy Maze' };
+  var APP_VERSION = '1.1';
   var HUB_URL = 'https://julianzhumin.github.io/AstraGarten/';
   var params = new URLSearchParams(location.search);
   var SPEED = Math.max(0.25, Math.min(20, parseFloat(params.get('speed')) || 1));
@@ -555,7 +569,7 @@
 
   var CLIP_NAMES = [];
   COLORS.forEach(function (c) { CLIP_NAMES.push(c.id, c.id + '-en', c.id + '-me', c.id + '-iam', 'help-' + c.id, 'help-' + c.id + '-en'); });
-  CLIP_NAMES.push('yeah', 'well-done', 'byebye', 'intro-zh', 'intro-en');
+  CLIP_NAMES.push('yeah', 'well-done', 'intro-zh', 'intro-en');
   var clipData = {}, clipBuf = {}, clipState = {}, clipWaiters = {}, curSrc = null;
   T.clips = clipState;
   function clipNotify(n) { var w = clipWaiters[n] || []; clipWaiters[n] = []; w.forEach(function (f) { f(); }); }
@@ -912,17 +926,17 @@
     setScene('intro');
     board.hidden = true;
     endRow.hidden = false;
-    caption('一齊同顏色精靈行迷宮！' + EN('Let\'s walk the maze with the Color Genies!'));
+    caption('搵媽媽，即係去搵媽媽。' + EN('Look for Mommy'));
     playSound('start');
     COLORS.forEach(function (c, i) {
       var ch = endRow.querySelector('.char[data-color="' + c.id + '"]');
       if (ch) { ch.classList.add('waving'); retrigger(ch.querySelector('.jumper'), 'bounce'); }
     });
     log({ t: 'intro-start' });
-    await say('一齊同顏色精靈行迷宮！跟住精靈一樣嘅顏色行，就可以去到出口喇！', g, { clip: 'intro-zh' });
+    await say('搵媽媽，即係去搵媽媽。一齊同顏色精靈行迷宮！跟住精靈一樣嘅顏色行，就可以去到出口喇！', g, { clip: 'intro-zh' });
     await wait(200, g);
     caption('跟住精靈一樣嘅顏色行，就可以去到出口喇！' + EN('Follow the Genie\'s color to reach the exit!'));
-    await say("Let's walk the maze with the Color Genies! Follow the Genie's color to reach the exit!", g, { clip: 'intro-en', lang: 'en', pitch: 1.3, rate: 0.9 });
+    await say("Look for Mommy! Let's walk the maze with the Color Genies! Follow the Genie's color to reach the exit!", g, { clip: 'intro-en', lang: 'en', pitch: 1.3, rate: 0.9 });
     await wait(400, g);
     COLORS.forEach(function (c) {
       var ch = endRow.querySelector('.char[data-color="' + c.id + '"]');
@@ -1016,16 +1030,7 @@
     caption('做得好好！' + EN('Well done!'));
     log({ t: 'well-done' });
     await say('做得好好', g, { pitch: 1.2, rate: 0.9, clip: 'well-done' });
-    caption('拜拜！' + EN('Bye bye!'));
-    playSound('bye');
-    log({ t: 'byebye' });
-    await say('Bye bye', g, { pitch: 1.3, rate: 0.85, clip: 'byebye' });
-    await wait(1000, g);
-    COLORS.forEach(function (c) {
-      var ch = endRow.querySelector('.char[data-color="' + c.id + '"]');
-      if (ch) ch.classList.remove('waving');
-    });
-    caption('');
+    await wait(reduceMQ.matches ? 200 : 400, g);
   }
 
   function orderColors(lastId) {
@@ -1065,7 +1070,9 @@
       if (e !== CANCEL) throw e;
       return;
     }
-    showAgain();
+    log({ t: 'to-hub' });
+    keepAwake(false);
+    goToHub();
   }
   function showAgain() {
     gen++; state.open = false; state.pending = null; clearIdle(); keepAwake(false);

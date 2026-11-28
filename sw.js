@@ -1,10 +1,10 @@
-// Offline support for Happy Maze 快樂迷宮. Bump CACHE (and APP_VERSION in index.html) on every release.
+// Offline support for Happy Maze 搵媽媽. Bump CACHE (and APP_VERSION in index.html) on every release.
 // Pages: network first (revalidated), cache fallback. Audio clips and icons: cache first (they never change within a version).
-var CACHE = 'happy-maze-v1';
+var CACHE = 'happy-maze-v1.1';
 var COLORS = ['red', 'yellow', 'blue', 'green', 'grey', 'black', 'white', 'brown'];
 var CLIPS = COLORS.reduce(function (a, c) {
   return a.concat(['./audio/' + c + '.mp3', './audio/' + c + '-en.mp3', './audio/' + c + '-me.mp3', './audio/' + c + '-iam.mp3', './audio/help-' + c + '.mp3', './audio/help-' + c + '-en.mp3']);
-}, []).concat(['./audio/yeah.mp3', './audio/well-done.mp3', './audio/byebye.mp3', './audio/intro-zh.mp3', './audio/intro-en.mp3']);
+}, []).concat(['./audio/yeah.mp3', './audio/well-done.mp3', './audio/intro-zh.mp3', './audio/intro-en.mp3']);
 var FILES = ['./', './index.html', './manifest.json', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'].concat(CLIPS);
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
