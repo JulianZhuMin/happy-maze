@@ -1,0 +1,37 @@
+# Happy Maze 快樂迷宮
+
+A Cantonese colour-maze game for toddlers aged 2–4. It is a sibling of [Happy Colors 快樂認色](https://julianzhumin.github.io/happy-colours/). One page (`index.html`) with inline CSS and JS, no external or copyrighted assets. The Color Genies are SVG drawn in code, the sound effects are synthesised with Web Audio, and the voice lines are pre-recorded clips in `audio/`.
+
+Play it: https://julianzhumin.github.io/happy-maze/
+
+## How it plays
+
+1. **開始**: the start screen, with a short bilingual intro of the Colour Genie maze theme and a large Start button.
+2. **Intro** (first play only; skipped on replay): the eight Color Genies appear together, then a short instruction in Cantonese and English — follow the Genie's colour to reach the exit.
+3. **Eight short mazes**, one per colour (紅 黃 藍 綠 灰 黑 白 啡 / Red, Yellow, Blue, Green, Gray, Black, White, Brown), in a shuffled order. A replay never starts with the colour the previous game ended on. Each maze is a small grid with one clear path in the target Genie's colour and one or two short wrong branches in other colours.
+   - The child taps an adjacent square to move (no dragging). Every tile has a Cantonese accessibility name, so the game never relies on colour alone.
+   - **Right step**: a short cheerful step sound, and the Genie hops to that square. Reaching the exit brings the Happy Colors celebration: "Yeah!", claps, a whistle and bubbles.
+   - **Wrong step**: a gentle buzzer and a little shake; try again. After two misses at the same turning, the right square becomes more obvious and the Genie says 「我係X色」 then "I am [color]".
+   - After about 8 seconds with no tap, a cartoon white-glove hand (the same style as Happy Colors) taps the right square, and the Genie moves there quietly.
+4. **Ending**: the shared recorded 「做得好好」 / Well done, then bye only once.
+5. **Parent screen**: asks whether to play again, with a way back to [星星學樂園 AstraGarten](https://julianzhumin.github.io/AstraGarten/). Play again skips the intro.
+
+Reduce-motion is honoured: fades instead of hops and shakes, a few bubbles that fade in place, and the hint hand appears in place instead of travelling. Designed to fit on one iPhone screen in portrait and landscape without overlapping tiles.
+
+## Voice clips
+
+- Instructions: edge-tts `zh-HK-HiuGaaiNeural` (Cantonese, slightly slower on the help lines) and `en-US-AnaNeural` (English child voice).
+- Colour names, 「我係X色」 and "I am [color]" are the same clips as Happy Colors. English uses US spelling (Gray, with "Gray." not "Gray!").
+- Ending: the shared recorded 「做得好好」 followed by a single bye clip.
+- Clips are trimmed, normalised to about −16 LUFS, and encoded as 48 kbps mono MP3.
+- If a clip can't load, the phone's own voice reads that line instead (zh-HK for Cantonese, an English voice for English).
+
+## Sound effects
+
+Every sound effect (boing, squeak, pop, claps, the "woo-hoo" whistle, the buzzer and the others) is synthesised live with the Web Audio API in `index.html`. The pointing hand is an original inline SVG drawing, shared in spirit with Happy Colors.
+
+## Offline and updates
+
+`sw.js` caches the page, icons and all clips. Bump `CACHE` in sw.js and `APP_VERSION` in index.html together on each release.
+
+Add `?speed=4` to the address to make all waits and animations faster (used by the tests).
