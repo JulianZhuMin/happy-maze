@@ -1,6 +1,6 @@
-// Offline support for Happy Maze 搵媽媽. Bump CACHE (and APP_VERSION in index.html) on every release.
+// Offline support for Look for Mommy 搵媽媽. Bump CACHE (and APP_VERSION in index.html) on every release.
 // Pages: network first (revalidated), cache fallback. Audio clips and icons: cache first (they never change within a version).
-var CACHE = 'happy-maze-v1.1';
+var CACHE = 'happy-maze-v1.2';
 var COLORS = ['red', 'yellow', 'blue', 'green', 'grey', 'black', 'white', 'brown'];
 var CLIPS = COLORS.reduce(function (a, c) {
   return a.concat(['./audio/' + c + '.mp3', './audio/' + c + '-en.mp3', './audio/' + c + '-me.mp3', './audio/' + c + '-iam.mp3', './audio/help-' + c + '.mp3', './audio/help-' + c + '-en.mp3']);

@@ -1,6 +1,6 @@
-# Happy Maze 搵媽媽
+# Look for Mommy 搵媽媽
 
-A Cantonese colour-maze game for toddlers aged 2–4. The Chinese name is 搵媽媽. The English title stays Happy Maze. The English subtitle is Look for Mommy. It is a sibling of [Happy Colors 快樂認色](https://julianzhumin.github.io/happy-colours/). One page (`index.html`) with inline CSS and JS, no external or copyrighted assets. The Color Genies are SVG drawn in code, the sound effects are synthesised with Web Audio, and the voice lines are pre-recorded clips in `audio/`.
+A Cantonese colour-maze game for toddlers aged 2–4. The Chinese name is 搵媽媽. The English title is Look for Mommy. There is no English subtitle. The GitHub repo and Pages URL stay happy-maze. It is a sibling of [Happy Colors 快樂認色](https://julianzhumin.github.io/happy-colours/). One page (`index.html`) with inline CSS and JS, no external or copyrighted assets. The Color Genies are SVG drawn in code, the sound effects are synthesised with Web Audio, and the voice lines are pre-recorded clips in `audio/`.
 
 Play it: https://julianzhumin.github.io/happy-maze/
 

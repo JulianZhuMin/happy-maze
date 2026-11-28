@@ -1,7 +1,7 @@
 {
-  "name": "Happy Maze 搵媽媽",
+  "name": "Look for Mommy 搵媽媽",
   "short_name": "搵媽媽",
-  "description": "搵媽媽 Happy Maze：俾兩至四歲小朋友玩嘅廣東話顏色迷宮遊戲，即係去搵媽媽",
+  "description": "搵媽媽 Look for Mommy：俾兩至四歲小朋友玩嘅廣東話顏色迷宮遊戲，即係去搵媽媽",
   "lang": "zh-HK",
   "start_url": "./index.html",
   "scope": "./",

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy Maze 搵媽媽</title>
-<meta name="description" content="搵媽媽 Happy Maze：俾兩至四歲小朋友玩嘅廣東話顏色迷宮遊戲，即係去搵媽媽。A Cantonese color-maze game for toddlers. English subtitle: Look for Mommy.">
+<title>Look for Mommy 搵媽媽</title>
+<meta name="description" content="搵媽媽 Look for Mommy：俾兩至四歲小朋友玩嘅廣東話顏色迷宮遊戲，即係去搵媽媽。A Cantonese color-maze game for toddlers. English title: Look for Mommy.">
 <meta name="theme-color" content="#FFF6E5">
 <meta name="app-version" content="1.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,7 +36,6 @@
   .parent h1, .parent h2 { margin: 0; font-size: clamp(26px, 9vh, 52px); letter-spacing: .06em; }
   .app-name .zh, .app-name .en { display: block; }
   .app-name .en { font-size: .42em; letter-spacing: .04em; font-weight: 700; color: #6a5a50; margin-top: .1em; }
-  .app-name .sub-en { display: block; font-size: .32em; letter-spacing: .03em; font-weight: 700; color: #6a5a50; margin-top: .12em; }
   .parent .sub { margin: 0; font-size: clamp(15px, 4.4vh, 24px); }
   .mini { display: flex; gap: min(1.6vw, 12px); align-items: flex-end; justify-content: center;
     width: 100%; height: clamp(44px, 15vh, 96px); padding: 0 12px; }
@@ -202,7 +201,7 @@
   <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <section id="start" class="screen parent" aria-labelledby="title">
-    <h1 id="title" class="app-name"><span class="zh">搵媽媽</span><span class="en" lang="en">Happy Maze</span><span class="sub-en" lang="en">Look for Mommy</span></h1>
+    <h1 id="title" class="app-name"><span class="zh">搵媽媽</span><span class="en" lang="en">Look for Mommy</span></h1>
     <p class="sub">即係去搵媽媽，同顏色精靈一齊行迷宮</p>
     <div class="mini" id="startMini" aria-hidden="true"></div>
     <button id="startBtn" class="big-btn" type="button" aria-label="開始玩 Start">開始<span class="en-line" lang="en" aria-hidden="true">Start</span></button>
@@ -262,8 +261,8 @@
 
 (function () {
   'use strict';
-  var APP_NAME = { zh: '搵媽媽', en: 'Happy Maze' };
-  var APP_VERSION = '1.1';
+  var APP_NAME = { zh: '搵媽媽', en: 'Look for Mommy' };
+  var APP_VERSION = '1.2';
   var HUB_URL = 'https://julianzhumin.github.io/AstraGarten/';
   var params = new URLSearchParams(location.search);
   var SPEED = Math.max(0.25, Math.min(20, parseFloat(params.get('speed')) || 1));
