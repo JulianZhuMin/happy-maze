@@ -44,31 +44,9 @@
     font-size: clamp(28px, 10vh, 54px); font-weight: 800; letter-spacing: .2em; color: #fff; background: var(--accent);
     box-shadow: 0 8px 0 #a83d0e, 0 12px 24px rgba(0,0,0,.18); cursor: pointer; }
   .big-btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #a83d0e; }
-  .btn-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .mid-btn { min-height: 64px; min-width: 150px; padding: 10px 26px; border-radius: 999px; border: 4px solid #3b2f2a22; background: #fff;
-    font-size: clamp(20px, 6.5vh, 32px); font-weight: 700; cursor: pointer; box-shadow: 0 6px 0 #00000022; }
-  .mid-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #00000022; }
-  #again-btn { position: absolute; z-index: 5; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
-    min-height: 48px; padding: 0 16px 0 12px; border-radius: 24px; overflow: hidden; border: 2px solid rgba(255,255,255,.8);
-    background: #b84410; color: #fff; font-size: 17px; font-weight: 800; line-height: 1.1; cursor: pointer;
-    display: flex; align-items: center; gap: 6px; touch-action: none; -webkit-touch-callout: none; }
-  #again-btn::after { content: ""; position: absolute; left: 0; bottom: 0; height: 5px; width: calc(var(--p, 0) * 100%); background: #fff; }
-  .overlay { position: absolute; inset: 0; z-index: 10; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center;
-    padding: 20px; touch-action: none; }
-  .overlay[hidden] { display: none; }
-  .overlay .panel { background: #fff; border-radius: 22px; padding: 20px 22px 18px; max-width: 380px; width: 100%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
-  .overlay h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: 0; }
-  .overlay p { margin: 0 0 16px; font-size: 18px; }
-  .overlay .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .overlay button { font-size: 18px; font-weight: 800; border: 0; border-radius: 14px; padding: 12px 18px; min-height: 52px; cursor: pointer; touch-action: manipulation; }
-  #again-yes { background: #b84410; color: #fff; }
-  #again-no { background: #e9ecef; color: #1d1d1f; }
+  .big-btn:focus-visible { outline: 4px solid #3b2f2a; outline-offset: 3px; }
   .en-line { display: block; font-size: .8em; font-weight: 600; letter-spacing: 0; color: #6a5a50; margin-top: .1em; }
   .big-btn .en-line { color: #fff; font-size: .45em; letter-spacing: .05em; font-weight: 700; }
-  .mid-btn .en-line { font-size: .55em; }
-  .overlay .en-line { font-size: .8em; }
-  .overlay button .en-line, #again-btn .en-line { color: inherit; font-weight: 700; }
-  #again-btn .txt { display: flex; flex-direction: column; text-align: left; }
   .note { margin: 0; max-width: 46em; padding: 0 16px; font-size: clamp(12px, 3.4vh, 16px); line-height: 1.45; color: #6a5a50; }
 
   /* ---------- game ---------- */
@@ -193,7 +171,7 @@
     #genie { transition: none; }
     #genie.waving .arm-l { transform: rotate(60deg); }
     #genie.waving .arm-r { transform: rotate(-60deg); }
-    .big-btn:active, .mid-btn:active { transform: none; }
+    .big-btn:active { transform: none; }
   }
 </style>
 </head>
@@ -203,43 +181,21 @@
   <section id="start" class="screen parent" aria-labelledby="title">
     <h1 id="title" class="app-name"><span class="zh">搵媽媽</span><span class="en" lang="en">Look for Mommy</span></h1>
     <p class="sub">即係去搵媽媽，同顏色精靈一齊行迷宮</p>
-    <div class="mini" id="startMini" aria-hidden="true"></div>
     <button id="startBtn" class="big-btn" type="button" aria-label="開始玩 Start">開始<span class="en-line" lang="en" aria-hidden="true">Start</span></button>
+    <div class="mini" id="startMini" aria-hidden="true"></div>
     <p class="note" id="voiceNote"></p>
-    <p class="note">「搵媽媽」即係去搵媽媽。顏色精靈會帶你行迷宮。跟住精靈一樣顏色嘅路，撳隔離一格就可以向前行！八種顏色：紅、黃、藍、綠、灰、黑、白、啡。<span class="en-line" lang="en">Look for Mommy. The Color Genies will guide you through a maze. Follow the path that matches the Genie's color, and tap the next square to move forward! Eight colors: red, yellow, blue, green, gray, black, white and brown.</span></p>
+    <p class="note">跟住精靈一樣顏色嘅路，撳隔離一格向前行。<span class="en-line" lang="en">Follow the Genie's color and tap the next square to move.</span></p>
   </section>
 
   <main id="game" class="screen" hidden aria-labelledby="gameTitle">
     <h2 id="gameTitle" class="sr-only" tabindex="-1">遊戲進行中 <span lang="en">Game in progress</span></h2>
-    <div id="caption" aria-hidden="true"></div>
+    <div id="caption"></div>
     <div id="progress" aria-live="polite"></div>
     <div id="board-wrap">
-      <div id="board" role="group" aria-label="迷宮"></div>
+      <div id="board" role="group" aria-label="迷宮" tabindex="-1"></div>
       <div id="endRow" hidden aria-hidden="true"></div>
     </div>
   </main>
-
-  <section id="again" class="screen parent" hidden aria-labelledby="againTitle">
-    <h2 id="againTitle" tabindex="-1">玩完喇！<span class="en-line" lang="en">All done!</span></h2>
-    <div class="mini" id="endMini" aria-hidden="true"></div>
-    <div class="btn-row">
-      <button id="doneBtn" class="mid-btn" type="button" aria-label="完，唔玩喇 Done">完<span class="en-line" lang="en" aria-hidden="true">Done</span></button>
-    </div>
-    <button type="button" id="again-btn" aria-describedby="again-help">
-      <span aria-hidden="true">↻</span><span class="txt"><span>再玩過</span><span class="en-line" lang="en">Play again</span></span>
-    </button>
-    <p id="again-help" class="sr-only">家長用：完場後會自動問你再唔再玩。撳「好，再玩過」會即刻再開（跳過介紹）。撳「返學樂園」就返星星學樂園。<span lang="en">Parent control: after the game ends you are asked whether to play again. Yes restarts (skips intro). No goes back to AstraGarten.</span></p>
-    <div id="again-confirm" class="overlay" hidden>
-      <div class="panel" role="alertdialog" aria-modal="true" aria-labelledby="again-title" aria-describedby="again-desc">
-        <h2 id="again-title">再玩過？<span class="en-line" lang="en">Play again?</span></h2>
-        <p id="again-desc">再玩過會即刻重新開始（跳過介紹）。唔玩就返星星學樂園。<span class="en-line" lang="en">Play again starts over right away (skips intro). Otherwise go back to AstraGarten.</span></p>
-        <div class="row">
-          <button type="button" id="again-yes">好，再玩過<span class="en-line" lang="en">Yes, play again</span></button>
-          <button type="button" id="again-no">返學樂園<span class="en-line" lang="en">Back to AstraGarten</span></button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <div id="rotate" role="note">
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="16" height="30" rx="4" fill="#fff" stroke="#3b2f2a" stroke-width="3"/><circle cx="20" cy="29" r="1.8" fill="#3b2f2a"/></svg>
@@ -262,7 +218,7 @@
 (function () {
   'use strict';
   var APP_NAME = { zh: '搵媽媽', en: 'Look for Mommy' };
-  var APP_VERSION = '1.2';
+  var APP_VERSION = '1.3';
   var HUB_URL = 'https://julianzhumin.github.io/AstraGarten/';
   var params = new URLSearchParams(location.search);
   var SPEED = Math.max(0.25, Math.min(20, parseFloat(params.get('speed')) || 1));
@@ -338,9 +294,7 @@
     return out;
   }
 
-  ['startMini', 'endMini'].forEach(function (id) {
-    document.getElementById(id).innerHTML = COLORS.map(charSVG).join('');
-  });
+  document.getElementById('startMini').innerHTML = COLORS.map(charSVG).join('');
   var endRow = document.getElementById('endRow');
   COLORS.forEach(function (c) {
     var d = document.createElement('div');
@@ -404,14 +358,29 @@
         voiceBus = ctx.createGain(); voiceBus.gain.value = 1; voiceBus.connect(ctx.destination);
         CLIP_NAMES.forEach(decodeClip);
       }
-      if (ctx.state !== 'running') ctx.resume();
+      if (ctx.state !== 'running') { try { ctx.resume(); } catch (e0) { /* ignore */ } }
       return true;
     } catch (e) { return false; }
   }
+  function resumeAudio(ms) {
+    return new Promise(function (res) {
+      try {
+        if (!ctx) return res(false);
+        if (ctx.state === 'running') return res(true);
+        var done = false;
+        var fin = function (ok) { if (done) return; done = true; clearTimeout(tm); res(!!ok); };
+        var tm = setTimeout(function () { fin(ctx && ctx.state === 'running'); }, ms || 800);
+        var p = ctx.resume();
+        if (p && p.then) p.then(function () { fin(ctx.state === 'running'); }, function () { fin(false); });
+        else fin(ctx.state === 'running');
+      } catch (e) { res(false); }
+    });
+  }
   function unlockAudio() {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* ignore */ }
-    if (!ensureAudio()) return;
+    if (!ensureAudio()) return Promise.resolve(false);
     try { var buf = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.start(0); } catch (e) { /* ignore */ }
+    return resumeAudio(800);
   }
   function tone(type, t0, dur, f0, f1, vol, vib) {
     var o = ctx.createOscillator(), g = ctx.createGain();
@@ -467,8 +436,6 @@
       };
       whistle(t + 0.55, 0.3, 1050, 1500, 1450, 0.15);
       whistle(t + 0.9, 0.7, 1300, 2000, 1650, 0.14);
-    } else if (kind === 'bye') {
-      [784, 659.25, 523.25, 784].forEach(function (fr, i) { tone('triangle', t + i * 0.16, i === 3 ? 0.6 : 0.22, fr, 0, 0.28); });
     } else if (kind === 'buzzer') {
       var dur = BUZZER_MS / 1000, bo = ctx.createOscillator(), bo2 = ctx.createOscillator(), bmix = ctx.createGain(),
           lp = ctx.createBiquadFilter(), bg = ctx.createGain();
@@ -606,7 +573,7 @@
         log({ t: 'clip-end', clip: n, why: why }); resolve(why);
       }
       try {
-        if (ctx.state !== 'running') ctx.resume();
+        if (ctx.state !== 'running') { try { ctx.resume(); } catch (e0) { /* ignore */ } }
         src = ctx.createBufferSource(); src.buffer = buf; src.connect(voiceBus);
         src.onended = function () { fin('end'); };
         timer = setTimeout(function () { fin('timeout'); }, buf.duration * 1000 + 1500);
@@ -625,30 +592,42 @@
   T.state = state;
   function check(g) { if (g !== gen) throw CANCEL; }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms / SPEED); }); }
-  function untilVisible() {
+  function untilVisible(ms) {
     return new Promise(function (r) {
       if (!document.hidden) return r();
-      var f = function () { if (!document.hidden) { document.removeEventListener('visibilitychange', f); r(); } };
+      var done = false;
+      var fin = function () {
+        if (done) return; done = true;
+        document.removeEventListener('visibilitychange', f);
+        clearTimeout(tm);
+        r();
+      };
+      var f = function () { if (!document.hidden) fin(); };
       document.addEventListener('visibilitychange', f);
+      var tm = setTimeout(fin, ms == null ? 1000 : ms);
     });
   }
   async function wait(ms, g) { await sleep(ms); check(g); await untilVisible(); check(g); }
   async function say(text, g, opts) {
     opts = opts || {};
-    for (var tries = 0; tries < 3; tries++) {
-      await untilVisible(); check(g);
-      var clip = opts.clip || null;
-      if (clip && ensureAudio()) { decodeClip(clip); await clipReady(clip, 2500); check(g); }
-      var via = clip && ctx && clipBuf[clip] ? 'clip' : 'tts';
-      log({ t: 'say', text: text, scene: T.scene, color: opts.color || null, clip: clip, via: via, lang: opts.lang || 'zh' });
-      var r = via === 'clip' ? await playClip(clip) : await speakOnce(text, opts);
-      if (via === 'clip' && r === 'throw') {
-        log({ t: 'say', text: text, scene: T.scene, color: opts.color || null, clip: clip, via: 'tts', lang: opts.lang || 'zh', fallback: true });
-        r = await speakOnce(text, opts);
-      }
-      check(g);
-      if (!document.hidden) return r;
+    await untilVisible(1000); check(g);
+    var clip = opts.clip || null;
+    if (clip && ensureAudio()) { decodeClip(clip); await clipReady(clip, 2500); check(g); }
+    var via = clip && ctx && clipBuf[clip] ? 'clip' : 'tts';
+    log({ t: 'say', text: text, scene: T.scene, color: opts.color || null, clip: clip, via: via, lang: opts.lang || 'zh' });
+    var r = via === 'clip' ? await playClip(clip) : await speakOnce(text, opts);
+    if (via === 'clip' && r === 'throw') {
+      log({ t: 'say', text: text, scene: T.scene, color: opts.color || null, clip: clip, via: 'tts', lang: opts.lang || 'zh', fallback: true });
+      r = await speakOnce(text, opts);
     }
+    check(g);
+    return r;
+  }
+  var speakGen = 0;
+  function stopNarration() { speakGen += 1; stopVoice(); }
+  async function narrate(sg, g, text, opts) {
+    if (sg !== speakGen) return;
+    await say(text, g, opts);
   }
   function caption(text, c) {
     var el = document.getElementById('caption');
@@ -660,11 +639,11 @@
   function retrigger(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
   function setScene(name) { T.scene = name; log({ t: 'scene', name: name }); updateRotate(); }
   function show(id) {
-    ['start', 'game', 'again'].forEach(function (s) { document.getElementById(s).hidden = s !== id; });
+    ['start', 'game'].forEach(function (s) { document.getElementById(s).hidden = s !== id; });
     updateRotate();
   }
   function updateRotate() {
-    var onParent = T.scene === 'start' || T.scene === 'parent';
+    var onParent = T.scene === 'start';
     document.body.classList.toggle('show-rotate', onParent && matchMedia('(orientation: portrait)').matches);
   }
   try { matchMedia('(orientation: portrait)').addEventListener('change', updateRotate); } catch (e) { /* ignore */ }
@@ -827,7 +806,7 @@
     }
     if (!correct && tile.kind !== 'wrong') { log({ t: 'tap', x: tile.x, y: tile.y, result: 'ignored' }); return; }
     var fn = state.pending;
-    stopVoice();
+    stopNarration();
     fn({ correct: !!correct, timeout: false, tile: tile });
   }
   T.tap = function (x, y) {
@@ -921,53 +900,46 @@
     el.setAttribute('aria-label', '而家第 ' + (index + 1) + ' 個迷宮，一共 ' + total + ' 個');
   }
 
-  async function intro(g) {
-    setScene('intro');
-    board.hidden = true;
-    endRow.hidden = false;
-    caption('搵媽媽，即係去搵媽媽。' + EN('Look for Mommy'));
-    playSound('start');
-    COLORS.forEach(function (c, i) {
-      var ch = endRow.querySelector('.char[data-color="' + c.id + '"]');
-      if (ch) { ch.classList.add('waving'); retrigger(ch.querySelector('.jumper'), 'bounce'); }
-    });
-    log({ t: 'intro-start' });
-    await say('搵媽媽，即係去搵媽媽。一齊同顏色精靈行迷宮！跟住精靈一樣嘅顏色行，就可以去到出口喇！', g, { clip: 'intro-zh' });
-    await wait(200, g);
-    caption('跟住精靈一樣嘅顏色行，就可以去到出口喇！' + EN('Follow the Genie\'s color to reach the exit!'));
-    await say("Look for Mommy! Let's walk the maze with the Color Genies! Follow the Genie's color to reach the exit!", g, { clip: 'intro-en', lang: 'en', pitch: 1.3, rate: 0.9 });
-    await wait(400, g);
-    COLORS.forEach(function (c) {
-      var ch = endRow.querySelector('.char[data-color="' + c.id + '"]');
-      if (ch) ch.classList.remove('waving');
-    });
-    caption('');
-    endRow.hidden = true;
-    log({ t: 'intro-end' });
-  }
-
-  async function playMaze(c, layout, g) {
+  async function playMaze(c, layout, g, opts) {
+    opts = opts || {};
     setScene('maze');
     buildMaze(c, layout);
     caption('幫' + c.zh + '精靈行出去' + EN('Help the ' + c.en + ' Genie find the way out'), c);
+    announce('幫' + c.zh + '精靈行出去');
     playSound(c.snd, c);
     retrigger(genieEl && genieEl.querySelector('.jumper'), 'bounce');
-    await wait(350, g);
-    var got = null;
-    function listen() { waitMove(g).then(function (r) { got = r; }); }
+    layoutBoard();
+    try {
+      var here = hereCell();
+      var hereTile = here && state.maze.tiles[keyOf(here[0], here[1])];
+      if (hereTile && hereTile.el) hereTile.el.focus({ preventScroll: true });
+      else board.focus({ preventScroll: true });
+    } catch (eFocus) { /* ignore */ }
+    requestAnimationFrame(function () { layoutBoard(); });
+
+    // Board is visible and tappable immediately. Narration must not hide or block it.
     setOpen(true);
-    listen();
-    await say('幫' + c.zh + '精靈行出去', g, { color: c.id, clip: 'help-' + c.id });
-    check(g);
-    if (!got && state.open) await say('Help the ' + c.en + ' Genie find the way out', g, { color: c.id, clip: 'help-' + c.id + '-en', lang: 'en', pitch: 1.3, rate: 0.9 });
-    check(g);
-    if (!got && state.open) armIdle(g, IDLE_MS);
+    armIdle(g, IDLE_MS);
+    var sg = ++speakGen;
+    (async function () {
+      try {
+        if (opts.intro) {
+          await narrate(sg, g, '搵媽媽，即係去搵媽媽。一齊同顏色精靈行迷宮！跟住精靈一樣嘅顏色行，就可以去到出口喇！', { clip: 'intro-zh' });
+          await narrate(sg, g, "Look for Mommy! Let's walk the maze with the Color Genies! Follow the Genie's color to reach the exit!", { clip: 'intro-en', lang: 'en', pitch: 1.3, rate: 0.9 });
+        }
+        if (sg !== speakGen) return;
+        await narrate(sg, g, '幫' + c.zh + '精靈行出去', { color: c.id, clip: 'help-' + c.id });
+        await narrate(sg, g, 'Help the ' + c.en + ' Genie find the way out', { color: c.id, clip: 'help-' + c.id + '-en', lang: 'en', pitch: 1.3, rate: 0.9 });
+      } catch (eN) {
+        if (eN !== CANCEL) throw eN;
+      }
+    })();
 
     while (state.maze.step < state.maze.path.length - 1) {
       check(g);
-      if (!got) got = await waitMove(g);
-      var res = got; got = null;
+      var res = await waitMove(g);
       clearIdle();
+      stopNarration();
       if (res.timeout) {
         var nxt = nextCell();
         var tile = nxt ? state.maze.tiles[keyOf(nxt[0], nxt[1])] : null;
@@ -978,7 +950,6 @@
         await moveToNext(c, g, true);
         if (state.maze.step === state.maze.path.length - 1) break;
         setOpen(true);
-        listen();
         armIdle(g, IDLE_MS);
         continue;
       }
@@ -987,11 +958,9 @@
         await moveToNext(c, g, false);
         if (state.maze.step === state.maze.path.length - 1) break;
         setOpen(true);
-        listen();
         armIdle(g, IDLE_MS);
         continue;
       }
-      // wrong adjacent tile
       if (res.tile && res.tile.el) retrigger(res.tile.el, 'nope');
       buzz();
       state.maze.misses += 1;
@@ -1001,19 +970,23 @@
         state.maze.hinted = true;
         updateTiles();
         setOpen(true);
-        listen();
-        await say('我係' + c.zh, g, { color: c.id, clip: c.id + '-me' });
-        check(g);
-        if (!got) await say('I am ' + c.en.toLowerCase(), g, { color: c.id, clip: c.id + '-iam', lang: 'en', pitch: 1.3, rate: 0.9 });
-        check(g);
-        if (!got && state.open) armIdle(g, IDLE_MS);
+        armIdle(g, IDLE_MS);
+        sg = ++speakGen;
+        (async function (hintSg) {
+          try {
+            await narrate(hintSg, g, '我係' + c.zh, { color: c.id, clip: c.id + '-me' });
+            await narrate(hintSg, g, 'I am ' + c.en.toLowerCase(), { color: c.id, clip: c.id + '-iam', lang: 'en', pitch: 1.3, rate: 0.9 });
+          } catch (eH) {
+            if (eH !== CANCEL) throw eH;
+          }
+        })(sg);
         continue;
       }
       setOpen(true);
-      listen();
       armIdle(g, IDLE_MS);
     }
     setOpen(false);
+    stopNarration();
     await celebrate(c, g);
     caption('');
   }
@@ -1046,11 +1019,10 @@
     state.skipIntro = !!skipIntro; state.open = false; state.pending = null; clearIdle();
     show('game');
     document.getElementById('progress').innerHTML = '';
-    board.hidden = true; endRow.hidden = true;
+    endRow.hidden = true;
     log({ t: 'game', skipIntro: !!skipIntro });
     try {
       keepAwake(true);
-      if (!skipIntro) await intro(g);
       state.order = orderColors(state.lastId);
       state.layouts = shuffle(LAYOUTS);
       T.order = state.order.map(function (c) { return c.id; });
@@ -1058,7 +1030,7 @@
       for (var i = 0; i < state.order.length; i++) {
         state.index = i;
         renderProgress(i, state.order.length, state.order[i]);
-        await playMaze(state.order[i], state.layouts[i], g);
+        await playMaze(state.order[i], state.layouts[i], g, { intro: i === 0 && !skipIntro });
         check(g);
         state.lastId = state.order[i].id;
         await wait(350, g);
@@ -1073,15 +1045,10 @@
     keepAwake(false);
     goToHub();
   }
-  function showAgain() {
-    gen++; state.open = false; state.pending = null; clearIdle(); keepAwake(false);
-    setScene('parent'); show('again');
-    setTimeout(function () { try { document.getElementById('againTitle').focus({ preventScroll: true }); } catch (e) {} }, 50);
-    setTimeout(function () { if (T.scene === 'parent' && againDialog) againDialog.open(); }, 500);
-  }
   function begin(skipIntro) {
-    unlockAudio(); unlockSpeech();
-    playSound('start');
+    unlockAudio();
+    unlockSpeech();
+    try { playSound('start'); } catch (eS) { /* ignore */ }
     runGame(!!skipIntro);
   }
   T.begin = function (skipIntro) { begin(!!skipIntro); };
@@ -1097,90 +1064,21 @@
 
   var lock = 0;
   function guarded(fn) { return function (e) { var nowt = Date.now(); if (nowt - lock < 700) return; lock = nowt; fn(e); }; }
-  document.getElementById('startBtn').addEventListener('click', guarded(function () { begin(false); }));
+  var startBtn = document.getElementById('startBtn');
+  var onStart = guarded(function (e) {
+    if (e && e.preventDefault) e.preventDefault();
+    begin(false);
+  });
+  startBtn.addEventListener('pointerdown', function () { unlockAudio(); unlockSpeech(); });
+  startBtn.addEventListener('click', onStart);
+  startBtn.addEventListener('pointerup', onStart);
 
-  var HOLD_MS = 1500, CLICK_DEDUPE_MS = 700;
-  function now() { return performance.now(); }
-  function focusEl(el) { setTimeout(function () { try { el.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 30); }
-  var holdCancels = [];
-  function cancelAllHolds() { holdCancels.forEach(function (f) { f(); }); }
-  function parentControl(btn, onHold, onTap) {
-    var holdTimer = 0, holdRaf = 0, holdStart = 0, holding = false, holdDone = false, suppressClickUntil = 0;
-    function setRing(p) { btn.style.setProperty('--p', p.toFixed(3)); }
-    function tick() { if (!holding) return; setRing(Math.min(1, (now() - holdStart) / HOLD_MS)); holdRaf = requestAnimationFrame(tick); }
-    function cancel() { holding = false; clearTimeout(holdTimer); cancelAnimationFrame(holdRaf); setRing(0); }
-    holdCancels.push(cancel);
-    btn.addEventListener('pointerdown', function (e) {
-      e.stopPropagation();
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      ensureAudio();
-      holding = true; holdDone = false; holdStart = now();
-      try { btn.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-      holdTimer = setTimeout(function () { holding = false; holdDone = true; suppressClickUntil = now() + CLICK_DEDUPE_MS; setRing(0); log({ t: 'again-hold' }); onHold(); }, HOLD_MS);
-      holdRaf = requestAnimationFrame(tick);
-    });
-    btn.addEventListener('pointerup', function (e) {
-      e.stopPropagation();
-      if (!holding) return;
-      cancel(); suppressClickUntil = now() + CLICK_DEDUPE_MS;
-      if (!holdDone) onTap();
-    });
-    btn.addEventListener('pointercancel', cancel);
-    btn.addEventListener('touchstart', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
-    btn.addEventListener('touchend', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
-    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (now() < suppressClickUntil) return;
-      onTap();
-    });
-  }
-  function makeDialog(overlay, yes, no, behind, isAllowed) {
-    var openedAt = 0;
-    function open() {
-      if (!isAllowed() || !overlay.hidden) return;
-      openedAt = now(); overlay.hidden = false; log({ t: 'again-dialog', open: true });
-      behind.forEach(function (el) { el.setAttribute('aria-hidden', 'true'); el.inert = true; });
-      focusEl(yes);
-    }
-    function close(silent) {
-      if (overlay.hidden) return;
-      overlay.hidden = true; log({ t: 'again-dialog', open: false });
-      behind.forEach(function (el) { el.removeAttribute('aria-hidden'); el.inert = false; });
-      if (!silent) focusEl(behind[0]);
-    }
-    no.addEventListener('click', function () { close(false); });
-    overlay.addEventListener('pointerdown', function (e) { if (e.target !== overlay) return; e.preventDefault(); if (now() - openedAt < 350) return; close(false); });
-    overlay.addEventListener('touchstart', function (e) { if (e.target === overlay && e.cancelable) e.preventDefault(); }, { passive: false });
-    overlay.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); close(false); }
-      else if (e.key === 'Tab') { e.preventDefault(); focusEl(document.activeElement === yes ? no : yes); }
-    });
-    return { open: open, close: close };
-  }
-  var againBtn = document.getElementById('again-btn'), againConfirm = document.getElementById('again-confirm');
-  var againDialog = makeDialog(againConfirm, document.getElementById('again-yes'), document.getElementById('again-no'),
-    [document.getElementById('againTitle'), againBtn, document.getElementById('doneBtn')], function () { return T.scene === 'parent'; });
-  function playAgain() {
-    if (T.scene !== 'parent') return;
-    cancelAllHolds(); againDialog.close(true);
-    log({ t: 'again' });
-    begin(true);
-  }
-  document.getElementById('again-yes').addEventListener('click', function () { playAgain(); });
-  parentControl(againBtn, playAgain, againDialog.open);
-  function releaseMic() {
-    try { if (synth) synth.cancel(); } catch (e5) {}
-    try { stopClip(); } catch (e6) {}
-  }
+  function releaseMic() { try { stopVoice(); } catch (e5) { /* ignore */ } }
   function goToHub() {
-    cancelAllHolds(); againDialog.close(true); releaseMic();
+    stopNarration();
+    releaseMic();
     try { location.assign(HUB_URL); } catch (e) { location.href = HUB_URL; }
   }
-  document.getElementById('again-no').addEventListener('click', function () { goToHub(); });
-  document.getElementById('doneBtn').addEventListener('click', guarded(function () {
-    log({ t: 'done' }); goToHub();
-  }));
 
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
   document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
