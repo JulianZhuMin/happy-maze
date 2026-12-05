@@ -1,18 +1,7 @@
 {
-  "name": "Look for Mommy 搵媽媽",
-  "short_name": "搵媽媽",
-  "description": "搵媽媽 Look for Mommy：俾兩至四歲小朋友玩嘅廣東話顏色迷宮遊戲，即係去搵媽媽",
-  "lang": "zh-HK",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "landscape",
-  "background_color": "#FFF6E5",
-  "theme_color": "#FFF6E5",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
-  ]
+  "name": "已下架 · 星星學樂園",
+  "short_name": "樂園",
+  "start_url": "https://julianzhumin.github.io/AstraGarten/",
+  "display": "browser",
+  "lang": "zh-HK"
 }
